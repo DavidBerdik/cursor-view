@@ -8,6 +8,7 @@
     "@mui/icons-material": "^7.3.9",
     "@mui/material": "^7.3.9",
     "@wooorm/starry-night": "^3.9.0",
+    "vscode-oniguruma": "^2.0.0",
     "axios": "^1.13.6",
     "html-react-parser": "^6.0.1",
     "mermaid": "^11.14.0",
@@ -25,6 +26,7 @@
     "unist-util-visit": "^5.1.0"
   },
   "scripts": {
+    "postinstall": "node scripts/copy-onig-wasm.js",
     "start": "cross-env NODE_OPTIONS=--disable-warning=DEP0176 react-scripts start",
     "build": "cross-env NODE_OPTIONS=--disable-warning=DEP0176 react-scripts build",
     "test": "cross-env NODE_OPTIONS=--disable-warning=DEP0176 react-scripts test",
