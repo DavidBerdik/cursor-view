@@ -182,4 +182,6 @@ local_chats/*
 *.vscdb
 .cursor/rules/python-version.mdc
 frontend/node_modules/*
+# Copied from vscode-oniguruma by frontend/scripts/copy-onig-wasm.js (postinstall)
+frontend/public/onig.wasm
 cursor_chats.json

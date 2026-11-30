@@ -11,7 +11,15 @@ const markdownProcessor = unified()
   .use(remarkGfm)
   .use(remarkCursorFenceMeta)
   .use(remarkRehype)
-  .use(rehypeStarryNight, { allowMissingScopes: true })
+  .use(rehypeStarryNight, {
+    allowMissingScopes: true,
+    // Starry-night's browser default fetches onig.wasm from esm.sh, which
+    // breaks chat pages when the machine is offline. Serve the copy that
+    // postinstall places in public/ instead.
+    getOnigurumaUrlFetch() {
+      return new URL('/onig.wasm', window.location.href);
+    },
+  })
   .use(rehypeStringify);
 
 const markdownHtmlCache = new Map();
